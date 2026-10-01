@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: c
+
+  sql:
+    init:
+      mode: always
+
+  mvc:
+    problemdetails:
+      enabled: true
