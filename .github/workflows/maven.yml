@@ -26,6 +26,12 @@ jobs:
       - name: Build and test
         run: mvn -B verify
 
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: application-jar
+          path: target/*.jar
+
       - name: Build the Docker image
         run: docker build --tag ghcr.io/${GITHUB_REPOSITORY,,}:latest .
 
