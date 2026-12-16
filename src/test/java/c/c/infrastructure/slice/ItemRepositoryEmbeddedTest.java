@@ -1,4 +1,4 @@
-package c.c.infrastructure;
+package c.c.infrastructure.slice;
 
 import io.zonky.test.db.AutoConfigureEmbeddedDatabase;
 

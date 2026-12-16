@@ -1,5 +1,6 @@
-package c.c.infrastructure;
+package c.c.infrastructure.slice;
 
+import c.c.infrastructure.ItemRepository;
 import c.c.model.Item;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
