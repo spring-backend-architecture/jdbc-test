@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @JdbcTest
 @Import(ItemRepository.class)
-class ItemRepositoryTest {
+abstract class ItemRepositoryContract {
 
     @Autowired
     ItemRepository repository;
