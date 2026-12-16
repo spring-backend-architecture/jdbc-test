@@ -40,6 +40,8 @@ jobs:
         run: |
           docker run -d --name app -p 8080:8080 ghcr.io/${GITHUB_REPOSITORY,,}:latest
           curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8080/actuator/health
+          curl --fail http://localhost:8080/items 
+
 
       - name: Show application logs
         if: failure()
