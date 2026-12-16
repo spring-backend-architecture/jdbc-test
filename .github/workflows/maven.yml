@@ -36,6 +36,15 @@ jobs:
       - name: Build the Docker image
         run: docker build --tag ghcr.io/${GITHUB_REPOSITORY,,}:latest .
 
+      - name: Smoke test
+        run: |
+          docker run -d --name app -p 8080:8080 ghcr.io/${GITHUB_REPOSITORY,,}:latest
+          curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8080/actuator/health
+
+      - name: Show application logs
+        if: failure()
+        run: docker logs app || true
+
       - name: Push the image
         if: github.event_name != 'pull_request'
         run: |
