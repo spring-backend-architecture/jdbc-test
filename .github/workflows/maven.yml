@@ -41,16 +41,13 @@ jobs:
           docker network create ci
           docker run -d --name db --network ci -e POSTGRES_PASSWORD=secret postgres:19
           timeout 60 bash -c 'until docker exec db pg_isready -h localhost; do sleep 1; done'
-          docker run -d --name app --network ci -p 8090:8090 \
+          docker run -d --name app --network ci -p 8080:8080 \
             -e SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/postgres \
             -e SPRING_DATASOURCE_USERNAME=postgres \
             -e SPRING_DATASOURCE_PASSWORD=secret \
-            -e MANAGEMENT_TRACING_SAMPLING_PROBABILITY=0 \
             ghcr.io/${GITHUB_REPOSITORY,,}:latest
-          curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8090/actuator/health
-          code=$(curl -s -o /dev/null -w '%{http_code}' \
-            http://localhost:8090/api/1/owners/00000000-0000-0000-0000-000000000001)
-          test "$code" = "401"
+          curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8080/actuator/health
+          curl --fail http://localhost:8080/items | grep "Item 1"
 
       - name: Show application logs
         if: failure()
